@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "silhouettes": "node scripts/fetch-silhouettes.mjs",
     "paleogeography": "node scripts/fetch-paleogeography.mjs",
+    "phylogeny": "node scripts/fetch-phylogeny.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "check-dates": "node scripts/check-dates.mjs"

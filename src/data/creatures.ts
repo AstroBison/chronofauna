@@ -229,8 +229,11 @@ export const CREATURES: Creature[] = [
       "One of the earliest cynodonts — the branch that eventually produced mammals. Its broad tail and flexible spine suggest it swam otter-like through late Permian rivers.",
   },
   {
+    // Binomial, not the bare genus: PBDB's "Rubidgea" is a homonym shared with
+    // a Permian seed plant, and the genus query was returning Glossopteris
+    // occurrences — a fern-like plant — for this gorgonopsian's fossil map.
     id: "rubidgea",
-    name: "Rubidgea",
+    name: "Rubidgea atrox",
     group: "synapsid",
     start: 256,
     end: 252,

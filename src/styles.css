@@ -1259,6 +1259,199 @@ button {
   font-style: italic;
 }
 
+/* ── View switcher ──────────────────────────────────────────────────────── */
+
+.viewnav {
+  display: flex;
+  gap: 2px;
+  margin-left: 4px;
+}
+
+.viewnav button {
+  padding: 5px 11px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: none;
+  color: var(--ink-faint);
+  font-size: 13px;
+  white-space: nowrap;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+
+.viewnav button:hover {
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.viewnav button[aria-current="page"] {
+  color: var(--ink);
+  background: var(--surface);
+  border-color: var(--rule-strong);
+}
+
+/* ── Tree of life ───────────────────────────────────────────────────────── */
+
+.tree-pane {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  /* Without this the column's automatic minimum size is its content, so the
+     10,000px-tall tree pushes the page taller than the window instead of
+     scrolling inside .tree-viewport, and the footer lands on top of the rows. */
+  min-height: 0;
+}
+
+.tree-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px var(--gutter);
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.tree-viewport {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  background: var(--surface);
+}
+
+/* Says what the tree is before the reader infers something stronger from it. */
+.tree-note {
+  margin: 0;
+  padding: 9px var(--gutter);
+  border-bottom: 1px solid var(--rule-faint);
+  color: var(--ink-faint);
+  font-size: 11.5px;
+  line-height: 1.5;
+  max-width: 70ch;
+}
+
+.phylo-canvas {
+  position: relative;
+  padding: 10px 0 0 var(--gutter);
+}
+
+/*
+ * Branch lines. One vertical spine per expanded clade, running down to its last
+ * direct child, with a short elbow out to each child's row.
+ */
+.phylo-spine,
+.phylo-elbow {
+  position: absolute;
+  background: var(--rule-strong);
+  pointer-events: none;
+}
+
+.phylo-spine {
+  width: 1px;
+  margin-left: var(--gutter);
+}
+
+.phylo-elbow {
+  height: 1px;
+  margin-left: var(--gutter);
+}
+
+.phylo-clade,
+.phylo-tip {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 8px 0 0;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  white-space: nowrap;
+  font-size: 12px;
+  transition: background 0.12s, color 0.12s;
+}
+
+.phylo-clade:focus-visible,
+.phylo-tip:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+  z-index: 2;
+}
+
+/* Clades are scaffolding — quieter than the species hanging off them. */
+.phylo-clade {
+  color: var(--ink-soft);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.phylo-clade:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.phylo-toggle {
+  width: 11px;
+  flex: none;
+  color: var(--ink-faint);
+  font-size: 9px;
+  line-height: 1;
+}
+
+.phylo-clade.is-collapsed .phylo-clade-name {
+  color: var(--ink);
+}
+
+.phylo-count {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--rule);
+  color: var(--ink-faint);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.phylo-tip {
+  /* Indented past the toggle column so tips line up under their clade's name,
+     not under its arrow. */
+  padding-left: 17px;
+  color: var(--ink);
+}
+
+.phylo-tip:hover {
+  background: var(--paper);
+}
+
+.phylo-tip.is-selected {
+  background: var(--rule);
+}
+
+.phylo-tip.is-dimmed {
+  opacity: 0.28;
+}
+
+.phylo-tip-name {
+  font-style: italic;
+}
+
+.phylo-tip-common,
+.phylo-tip-age {
+  color: var(--ink-faint);
+  font-size: 11px;
+  font-style: normal;
+}
+
+.phylo-tip-age {
+  font-variant-numeric: tabular-nums;
+}
+
+.silhouette--tip {
+  width: 19px;
+  height: 13px;
+  --silhouette-color: var(--tip-color);
+}
+
 /* ── Narrow screens ─────────────────────────────────────────────────────── */
 
 /*
@@ -1351,5 +1544,17 @@ button {
 
   .theme-toggle {
     width: 38px;
+  }
+
+  /* Same treatment for the tree's own controls: at this width the search box,
+     two branch buttons and the count on one line leave the box about four
+     characters wide, so the search takes a row of its own. */
+  .tree-toolbar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tree-toolbar .search {
+    flex: 1 1 100%;
   }
 }

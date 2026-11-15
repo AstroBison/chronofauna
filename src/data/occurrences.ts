@@ -1208,7 +1208,7 @@ export const OCCURRENCES: Record<string, Occurrence> = {
       "TZ",
       "ZA"
     ],
-    "siteCount": 11
+    "siteCount": 10
   },
   "inostrancevia": {
     "points": [
@@ -1809,9 +1809,10 @@ export const OCCURRENCES: Record<string, Occurrence> = {
     ],
     "mapAge": 200,
     "countries": [
+      "JP",
       "US"
     ],
-    "siteCount": 26
+    "siteCount": 30
   },
   "plateosaurus": {
     "points": [
@@ -5293,7 +5294,7 @@ export const OCCURRENCES: Record<string, Occurrence> = {
     "countries": [
       "US"
     ],
-    "siteCount": 42
+    "siteCount": 43
   },
   "tylosaurus": {
     "points": [
@@ -6277,7 +6278,7 @@ export const OCCURRENCES: Record<string, Occurrence> = {
     "countries": [
       "US"
     ],
-    "siteCount": 13
+    "siteCount": 14
   },
   "struthiomimus": {
     "points": [
@@ -7261,10 +7262,6 @@ export const OCCURRENCES: Record<string, Occurrence> = {
         51
       ],
       [
-        46,
-        35
-      ],
-      [
         -65,
         58
       ],
@@ -7361,10 +7358,6 @@ export const OCCURRENCES: Record<string, Occurrence> = {
         55
       ],
       [
-        86,
-        35
-      ],
-      [
         -72,
         57
       ],
@@ -7388,12 +7381,10 @@ export const OCCURRENCES: Record<string, Occurrence> = {
     "mapAge": 66,
     "countries": [
       "CA",
-      "CN",
       "MX",
-      "RU",
       "US"
     ],
-    "siteCount": 87
+    "siteCount": 85
   },
   "titanoboa": {
     "points": [
@@ -8145,7 +8136,7 @@ export const OCCURRENCES: Record<string, Occurrence> = {
       "UA",
       "US"
     ],
-    "siteCount": 88
+    "siteCount": 89
   },
   "megacerops": {
     "points": [
@@ -9516,6 +9507,10 @@ export const OCCURRENCES: Record<string, Occurrence> = {
       [
         19,
         38
+      ],
+      [
+        25,
+        42
       ]
     ],
     "mapAge": 15,
@@ -9570,6 +9565,7 @@ export const OCCURRENCES: Record<string, Occurrence> = {
       "PT",
       "RO",
       "SK",
+      "SN",
       "TR",
       "TT",
       "TZ",
@@ -9580,7 +9576,7 @@ export const OCCURRENCES: Record<string, Occurrence> = {
       "VE",
       "ZA"
     ],
-    "siteCount": 343
+    "siteCount": 350
   },
   "aepycamelus": {
     "points": [
@@ -12698,6 +12694,10 @@ export const OCCURRENCES: Record<string, Occurrence> = {
         41
       ],
       [
+        28,
+        29
+      ],
+      [
         -51,
         -31
       ],
@@ -12806,6 +12806,10 @@ export const OCCURRENCES: Record<string, Occurrence> = {
         39
       ],
       [
+        26,
+        28
+      ],
+      [
         -62,
         -31
       ],
@@ -12868,6 +12872,14 @@ export const OCCURRENCES: Record<string, Occurrence> = {
       [
         -121,
         39
+      ],
+      [
+        27,
+        28
+      ],
+      [
+        22,
+        29
       ],
       [
         -37,
@@ -12942,6 +12954,10 @@ export const OCCURRENCES: Record<string, Occurrence> = {
         30
       ],
       [
+        9,
+        34
+      ],
+      [
         -94,
         30
       ],
@@ -12993,15 +13009,17 @@ export const OCCURRENCES: Record<string, Occurrence> = {
       "BR",
       "CA",
       "CL",
+      "DE",
       "EC",
       "MX",
       "PE",
       "SV",
+      "UK",
       "US",
       "UY",
       "VE"
     ],
-    "siteCount": 137
+    "siteCount": 143
   },
   "homo-habilis": {
     "points": [
@@ -16648,7 +16666,7 @@ export const OCCURRENCES: Record<string, Occurrence> = {
       "US",
       "VE"
     ],
-    "siteCount": 191
+    "siteCount": 194
   },
   "styxosaurus": {
     "points": [
@@ -16807,7 +16825,7 @@ export const OCCURRENCES: Record<string, Occurrence> = {
       "CA",
       "US"
     ],
-    "siteCount": 56
+    "siteCount": 57
   },
   "kosmoceratops": {
     "points": [
@@ -17484,15 +17502,67 @@ export const OCCURRENCES: Record<string, Occurrence> = {
   "miragaia": {
     "points": [
       [
+        15,
+        32
+      ],
+      [
+        14,
+        33
+      ],
+      [
+        -41,
+        29
+      ],
+      [
         8,
         24
+      ],
+      [
+        7,
+        24
+      ],
+      [
+        14,
+        21
+      ],
+      [
+        14,
+        22
+      ],
+      [
+        21,
+        28
+      ],
+      [
+        9,
+        24
+      ],
+      [
+        16,
+        33
+      ],
+      [
+        -39,
+        29
+      ],
+      [
+        10,
+        25
+      ],
+      [
+        18,
+        28
       ]
     ],
     "mapAge": 145,
     "countries": [
-      "PT"
+      "ES",
+      "FR",
+      "PT",
+      "UK",
+      "US"
     ],
-    "siteCount": 2
+    "siteCount": 31
   },
   "dacentrurus": {
     "points": [
@@ -19609,7 +19679,7 @@ export const OCCURRENCES: Record<string, Occurrence> = {
       "UK",
       "US"
     ],
-    "siteCount": 310
+    "siteCount": 317
   },
   "squalicorax": {
     "points": [
@@ -20632,6 +20702,14 @@ export const OCCURRENCES: Record<string, Occurrence> = {
       [
         -36,
         -49
+      ],
+      [
+        22,
+        42
+      ],
+      [
+        33,
+        6
       ]
     ],
     "mapAge": 80,
@@ -20680,7 +20758,7 @@ export const OCCURRENCES: Record<string, Occurrence> = {
       "VE",
       "ZA"
     ],
-    "siteCount": 733
+    "siteCount": 740
   },
   "ptychodus": {
     "points": [
@@ -21195,6 +21273,10 @@ export const OCCURRENCES: Record<string, Occurrence> = {
       [
         25,
         42
+      ],
+      [
+        6,
+        25
       ]
     ],
     "mapAge": 100,
@@ -21215,6 +21297,7 @@ export const OCCURRENCES: Record<string, Occurrence> = {
       "JP",
       "KZ",
       "LT",
+      "MA",
       "MX",
       "NG",
       "PL",
@@ -21227,7 +21310,7 @@ export const OCCURRENCES: Record<string, Occurrence> = {
       "US",
       "VE"
     ],
-    "siteCount": 381
+    "siteCount": 392
   },
   "moschops": {
     "points": [
@@ -21481,10 +21564,6 @@ export const OCCURRENCES: Record<string, Occurrence> = {
         39
       ],
       [
-        102,
-        37
-      ],
-      [
         97,
         38
       ],
@@ -21513,6 +21592,10 @@ export const OCCURRENCES: Record<string, Occurrence> = {
         34
       ],
       [
+        102,
+        37
+      ],
+      [
         96,
         38
       ]
@@ -21522,7 +21605,7 @@ export const OCCURRENCES: Record<string, Occurrence> = {
       "CN",
       "MN"
     ],
-    "siteCount": 25
+    "siteCount": 24
   },
   "gryposaurus": {
     "points": [
@@ -21537,6 +21620,22 @@ export const OCCURRENCES: Record<string, Occurrence> = {
       [
         -67,
         56
+      ],
+      [
+        124,
+        38
+      ],
+      [
+        120,
+        38
+      ],
+      [
+        122,
+        37
+      ],
+      [
+        129,
+        37
       ],
       [
         -65,
@@ -21566,9 +21665,10 @@ export const OCCURRENCES: Record<string, Occurrence> = {
     "mapAge": 80,
     "countries": [
       "CA",
+      "CN",
       "US"
     ],
-    "siteCount": 22
+    "siteCount": 31
   },
   "dolichorhynchops": {
     "points": [
@@ -21973,6 +22073,10 @@ export const OCCURRENCES: Record<string, Occurrence> = {
       [
         31,
         27
+      ],
+      [
+        8,
+        34
       ]
     ],
     "mapAge": 250,
@@ -22008,6 +22112,6 @@ export const OCCURRENCES: Record<string, Occurrence> = {
       "US",
       "ZA"
     ],
-    "siteCount": 235
+    "siteCount": 239
   }
 };

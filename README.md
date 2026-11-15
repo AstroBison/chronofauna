@@ -27,6 +27,7 @@ npm run dev      # http://localhost:5173
 | Filter | Search box, or the group chips |
 | Clear selection | `Esc` |
 | Light / dark | Sun-moon button in the toolbar |
+| Switch views | **Timeline** / **Tree of life** in the header |
 
 Dark mode follows your operating system until you press the toggle; after that
 your choice is remembered.
@@ -52,6 +53,28 @@ Most animals have a silhouette — in the detail panel, beside each entry in the
 "lived alongside" list, and next to the name on the timeline wherever there's
 room for one. Some of the lesser-known genera have none yet and simply render as
 a plain bar.
+
+## The tree of life
+
+The second view — **Tree of life** in the header, or `#/tree` — puts the same
+278 animals on a branching diagram instead of a time axis, so you can see what
+is related to what rather than what overlapped with what. Every clade is
+labelled and carries a count of the species beneath it; click one to fold it
+away, click an animal for the same detail panel the timeline opens.
+
+It is a **cladogram**, and the page says so: the branching order is the
+Paleobiology Database's own classification, fetched by
+`scripts/fetch-phylogeny.mjs`, but the branches carry no lengths and the order
+of sibling groups means nothing. Runs of clades with only one child are
+collapsed away — a chain of twelve ranks that never branches tells the reader
+nothing about relatedness and costs twelve rows — with the dropped names kept on
+the surviving node and shown in its tooltip.
+
+The tree is drawn as an indented list with elbow connectors rather than the
+classic fan-shaped cladogram. That is a deliberate trade: the fan is prettier,
+but there are 184 branch points here and their names will not fit on 18px of
+branch. An indented row each means every name on the tree is readable, which was
+the point.
 
 ## Where each animal lived
 
@@ -165,6 +188,7 @@ Run both fetch scripts (they need the network) and the date check:
 ```bash
 npm run silhouettes                                       # artwork
 node scripts/fetch-paleogeography.mjs --occurrences-only  # fossil sites
+npm run phylogeny                                         # where it sits on the tree
 npm run check-dates                                       # sanity-check the range
 ```
 
@@ -178,6 +202,14 @@ npm run check-dates                                       # sanity-check the ran
   occurrences, and `occurrences.test.ts` fails until it has some. If PBDB returns
   nothing, the animal is too obscure for the map — that's allowed, but expect the
   test to remind you.
+- **Place on the tree.** `npm run phylogeny` re-fetches every animal's
+  classification chain and rebuilds `src/data/phylogeny.ts`; a new species is
+  missing from the tree view until you do. The script also checks each chain
+  against the group you gave the animal — a `theropod` that does not sit under
+  Dinosauria, a `fish` that comes back under Tetrapoda — which is how homonyms
+  get caught. PBDB's bare `Rubidgea` is shared with a Permian seed plant, and
+  the gorgonopsian of that name was quietly showing a map of fossil ferns until
+  this check existed.
 - **Dates.** `check-dates` compares your range against PBDB's recorded first and
   last appearance. Treat a flag as a prompt to check the literature, not a
   verdict — a high occurrence count with a large discrepancy is the signal worth

@@ -9,7 +9,9 @@ import {
 import { useTimelineViewport } from "./hooks/useTimelineViewport";
 import { useTheme } from "./hooks/useTheme";
 import { TimelineChart } from "./components/TimelineChart";
-import { Toolbar, GroupFilterBar } from "./components/Controls";
+import { Toolbar, GroupFilterBar, ThemeToggle } from "./components/Controls";
+import { TreeView } from "./components/TreeView";
+import { useHashRoute } from "./hooks/useHashRoute";
 import { DetailPanel } from "./components/DetailPanel";
 import { ExtinctionPanel } from "./components/ExtinctionPanel";
 import { Credits } from "./components/Credits";
@@ -35,6 +37,7 @@ export default function App() {
   const [showAll, setShowAll] = useState(false);
 
   const { theme, toggleTheme } = useTheme();
+  const [route, goTo] = useHashRoute();
 
   const {
     viewportRef,
@@ -164,34 +167,65 @@ export default function App() {
           <p>Every line is one animal, to scale across 300 million years</p>
         </div>
 
-        <Toolbar
-          query={query}
-          onQueryChange={setQuery}
-          onZoom={handleZoom}
-          onFitAll={() => {
-            markInteracted();
-            fitAll();
-          }}
-          theme={theme}
-          onToggleTheme={toggleTheme}
-        />
+        <nav className="viewnav" aria-label="Views">
+          <button
+            onClick={() => goTo("timeline")}
+            aria-current={route === "timeline" ? "page" : undefined}
+          >
+            Timeline
+          </button>
+          <button
+            onClick={() => goTo("tree")}
+            aria-current={route === "tree" ? "page" : undefined}
+          >
+            Tree of life
+          </button>
+        </nav>
+
+        {/* Search, zoom and Fit all act on the timeline canvas; the tree has its
+            own controls, so it takes only the theme switch. */}
+        {route === "timeline" ? (
+          <Toolbar
+            query={query}
+            onQueryChange={setQuery}
+            onZoom={handleZoom}
+            onFitAll={() => {
+              markInteracted();
+              fitAll();
+            }}
+            theme={theme}
+            onToggleTheme={toggleTheme}
+          />
+        ) : (
+          <div className="toolbar">
+            <ThemeToggle theme={theme} onToggleTheme={toggleTheme} />
+          </div>
+        )}
       </header>
 
-      <GroupFilterBar
-        activeGroups={activeGroups}
-        onToggleGroup={toggleGroup}
-        resultCount={matchedIds ? matchedIds.size : visibleCreatures.length}
-        totalCount={visibleCreatures.length}
-        open={filtersOpen}
-        onToggleOpen={() => setFiltersOpen((v) => !v)}
-        sauropodFilter={sauropodFilter}
-        onSauropodFilterChange={setSauropodFilter}
-        showAll={showAll}
-        onToggleShowAll={() => setShowAll((v) => !v)}
-        notableCount={notableCount}
-        allCount={CREATURES.length}
-      />
+      {route === "tree" && <TreeView />}
 
+      {route === "timeline" && (
+        <GroupFilterBar
+          activeGroups={activeGroups}
+          onToggleGroup={toggleGroup}
+          resultCount={matchedIds ? matchedIds.size : visibleCreatures.length}
+          totalCount={visibleCreatures.length}
+          open={filtersOpen}
+          onToggleOpen={() => setFiltersOpen((v) => !v)}
+          sauropodFilter={sauropodFilter}
+          onSauropodFilterChange={setSauropodFilter}
+          showAll={showAll}
+          onToggleShowAll={() => setShowAll((v) => !v)}
+          notableCount={notableCount}
+          allCount={CREATURES.length}
+        />
+      )}
+
+      {/* Unmounted rather than hidden on the tree route: a hidden viewport has
+          a client width of 0, and the resize handler would refit the zoom
+          against it. */}
+      {route === "timeline" && (
       <div className="stage">
         <TimelineChart
           blocks={blocks}
@@ -224,11 +258,13 @@ export default function App() {
           />
         )}
       </div>
+      )}
 
       <footer className="colophon">
         <p>
-          Drag or scroll to pan · pinch or ⌘/Ctrl + scroll to zoom · tap a period band to
-          jump to it · Esc to clear
+          {route === "timeline"
+            ? "Drag or scroll to pan · pinch or ⌘/Ctrl + scroll to zoom · tap a period band to jump to it · Esc to clear"
+            : "Click a clade to fold it · click an animal for its details · Esc to clear"}
         </p>
         <a
           className="source-link"

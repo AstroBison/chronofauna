@@ -29,6 +29,29 @@ function ThemeIcon({ theme }: { theme: Theme }) {
   );
 }
 
+/**
+ * Theme switching is global, so it is its own export: the tree view shows it
+ * without inheriting the timeline's search and zoom, which mean nothing there.
+ */
+export function ThemeToggle({
+  theme,
+  onToggleTheme,
+}: {
+  theme: Theme;
+  onToggleTheme: () => void;
+}) {
+  return (
+    <button
+      className="theme-toggle"
+      onClick={onToggleTheme}
+      aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+      title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+    >
+      <ThemeIcon theme={theme} />
+    </button>
+  );
+}
+
 interface ToolbarProps {
   query: string;
   onQueryChange: (value: string) => void;
@@ -78,14 +101,7 @@ export function Toolbar({
         </button>
       </div>
 
-      <button
-        className="theme-toggle"
-        onClick={onToggleTheme}
-        aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-        title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-      >
-        <ThemeIcon theme={theme} />
-      </button>
+      <ThemeToggle theme={theme} onToggleTheme={onToggleTheme} />
     </div>
   );
 }

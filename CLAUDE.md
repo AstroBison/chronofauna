@@ -12,6 +12,7 @@ npm test            # vitest run (one shot)
 npm run test:watch  # vitest watch
 npm run silhouettes    # re-fetch artwork from PhyloPic (network; only when data changes)
 npm run paleogeography # re-fetch maps + fossil sites (network; ~33MB of downloads)
+npm run phylogeny      # re-fetch the classification tree from PBDB (network)
 
 node scripts/fetch-paleogeography.mjs --occurrences-only  # skip the coastlines
 
@@ -374,6 +375,56 @@ never touches initial page load. Ages come from a fixed list in the script and
 each creature snaps to the nearest; a test asserts the snap is within 20 My and
 that the file it points at actually exists.
 
+## The second view: the tree of life
+
+`#/tree` shows the same creature list as a cladogram. Routing is a hand-rolled
+hash router (`src/hooks/useHashRoute.ts`), not a dependency and deliberately not
+path-based: path routing would need
+`not_found_handling: "single-page-application"` in `wrangler.jsonc`, which makes
+*every* unmatched path return the app with a 200 — including a mistyped
+`/silhouettes/….svg`. Asset 404s are how a bad deploy gets noticed here.
+
+- **The timeline is unmounted on the tree route, not hidden.** A hidden
+  viewport has a client width of 0 and the resize handler would refit the zoom
+  against it, so the reader returns to a chart zoomed to nothing.
+- **Topology is sourced, not invented.** `scripts/fetch-phylogeny.mjs` reads
+  each creature's parent chain from PBDB
+  (`/taxa/list.json?rel=all_parents&show=class`), drops the shared stem down to
+  Vertebrata, and collapses unbranching runs — keeping the dropped names on the
+  surviving node's `via`, which the tooltip shows. `src/data/phylogeny.ts` is
+  **generated; don't hand-edit it.**
+- **It is a cladogram and the page says so.** No branch lengths, and sibling
+  order carries no meaning. `.tree-note` states this above the tree; keep it,
+  for the same reason the dates caveat stays in the footer.
+- **Indented rows, not a fan-shaped cladogram.** The classic layout puts
+  internal nodes at the midpoint of their children and is prettier, but 184
+  clade names will not fit on 18px branch segments and most would be dropped.
+  The user asked for everything labelled; a row each is what delivers that.
+  `flattenTree` carries that reasoning in a comment — don't "fix" it back.
+- **The spine stops at the last *direct* child.** `lastChildRow` exists
+  separately from `lastDescendantRow` for exactly this; running the line to the
+  bottom of the subtree draws it past every grandchild it does not connect to.
+- **`.phylo-canvas` needs an explicit width and height.** Every row is
+  absolutely positioned and so contributes nothing to the box; without them the
+  canvas collapses and the deep rows become unreachable.
+- **`.tree-pane` and `.tree-viewport` both need `min-height: 0`.** A column
+  flex item's automatic minimum size is its content, and the content here is
+  ~10,000px tall: without it the page grows past the window and the footer is
+  painted over the rows.
+
+### The group guard is a homonym trap
+
+`EXPECTED` in the fetch script asserts each `CreatureGroup` against the chain
+PBDB returned — a `theropod` must sit under Dinosauria, a `fish` must not sit
+under Tetrapoda, an `amphibian` must be a tetrapod but not an amniote (which is
+the test that actually separates temnospondyls *and* lepospondyls from the
+reptiles; Diplocaulus is not under Amphibia). This is not tidiness: it is the
+only automatic check that a genus name means the animal we think it does. PBDB's
+bare `Rubidgea` is shared with a Permian seed plant, and the gorgonopsian was
+plotting 100 *Glossopteris* occurrences on its fossil map before this caught it.
+That bug class has now appeared twice. Query with the full binomial when a
+homonym is possible.
+
 ## Adding species
 
 Append to `CREATURES` in `src/data/creatures.ts`; the packer picks it up with no
@@ -390,6 +441,9 @@ Then run both fetch scripts:
 - `node scripts/fetch-paleogeography.mjs --occurrences-only` for fossil sites.
   The map simply does not render for a creature with no occurrences, and
   `occurrences.test.ts` will fail until it has some.
+- `npm run phylogeny` for its place on the tree. A new species is absent from
+  the tree view until this runs, and `phyloLayout.test.ts` asserts the tree and
+  `CREATURES` hold exactly the same ids.
 
 ### Checking the dates
 

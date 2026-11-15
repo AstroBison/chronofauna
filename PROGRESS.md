@@ -3,7 +3,7 @@
 Figures here are measured against the running app, not inferred. The per-issue
 sections below are dated by their content; this header is current.
 
-**State: working and green.** `npm run typecheck`, `npm test` (35 tests) and
+**State: working and green.** `npm run typecheck`, `npm test` (46 tests) and
 `npm run build` all pass; no console errors on a clean load in either theme.
 
 ## Where things got to
@@ -37,6 +37,33 @@ every species covered (a test enforces it). See CLAUDE.md for the constraints. F
 - Country codes are collected but only shown as a count with a tooltip, because
   raw ISO codes read as noise. A code→name table would let the panel say where
   the fossils actually are.
+
+## Added since: the tree of life
+
+A second view at `#/tree`, reached from the header, showing the same 278 animals
+as a cladogram instead of a timeline: 462 rows — 278 tips and 184 labelled
+branch points — each clade carrying a count of the species under it, foldable,
+searchable, and opening the same detail panel the timeline does. Branching order
+comes from the Paleobiology Database's classification via
+`scripts/fetch-phylogeny.mjs`, and the page states plainly that it is a
+cladogram with no branch lengths and no meaning in sibling order.
+
+Built as an indented tree with elbow connectors rather than a fan-shaped
+cladogram, because 184 clade names do not fit on 18px branch segments and the
+point of the page was that everything is labelled. See CLAUDE.md.
+
+The fetch script also validates each animal's `group` against the chain PBDB
+returned, which caught a live data bug: `Rubidgea` is a homonym shared with a
+Permian seed plant, and the deployed site had been plotting 100 *Glossopteris*
+occurrences on that gorgonopsian's fossil map. Fixed by querying the full
+binomial. Follow-ups not done:
+
+- No way to get from a bar on the timeline to its tip on the tree, or back.
+  Selection is per-view and the route carries no creature id.
+- The tree does not use the group colours beyond the silhouette tint, so a
+  reader cannot see at a glance which branch holds the dinosaurs.
+- Ranks (`order`, `family`, `unranked`) are in the data and only reach the
+  reader through the accessible name.
 
 ## Open issues, highest value first
 
